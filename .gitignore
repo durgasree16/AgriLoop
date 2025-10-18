@@ -1,0 +1,21 @@
+# Node modules
+node_modules/
+server/node_modules/
+client/node_modules/
+
+# Environment files
+*.env
+server/.env
+client/.env
+
+# Uploads
+uploads/
+server/uploads/
+client/uploads/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
