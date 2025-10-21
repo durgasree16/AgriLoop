@@ -31,14 +31,24 @@ export const formatRelativeTime = (dateString) => {
 };
 
 // Build full image URL
+
+
 export const getImageUrl = (path) => {
-  const baseUrl = process.env.REACT_APP_API_URL;
-  if (!baseUrl) {
-    console.warn("⚠️ Missing REACT_APP_API_URL in .env");
-    return path;
-  }
-  return `${baseUrl}/${path}`;
+  if (!path) return "";
+
+  const baseUrl = process.env.REACT_APP_UPLOADS_URL || "http://localhost:5000";
+
+  // If it's already a full URL, return as is
+  if (path.startsWith("http")) return path;
+
+  // If the path already starts with /uploads, just append base URL
+  if (path.startsWith("/uploads")) return `${baseUrl}${path}`;
+
+  // Otherwise, add /uploads/ manually
+  return `${baseUrl}/uploads/${path}`;
 };
+
+
 
 // Status badge color mapping (Bootstrap)
 export const getStatusBadge = (status) => {
@@ -89,8 +99,8 @@ export const MATERIAL_TYPES = [
 
 // Condition types for AddListing.jsx
 export const CONDITION_TYPES = [
-  "New",
-  "Used",
-  "Recyclable",
-  "Waste",
+  { value: 'raw', label: 'Raw' },
+  { value: 'processed', label: 'Processed' },
+  { value: 'recycled', label: 'Recycled' },
 ];
+
