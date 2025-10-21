@@ -1,4 +1,6 @@
 const express = require('express');
+const path = require("path");
+
 const mongoose = require('mongoose');
 const cors = require('cors');
 require('dotenv').config();
@@ -8,7 +10,14 @@ const app = express();
 // Middleware
 app.use(cors());
 app.use(express.json());
-app.use('/uploads', express.static('uploads'));
+// server.js
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+
+//app.use('/uploads', express.static('uploads'));
+app.use('/api/auth', require('./routes/auth'));
+
+//app.use('/server/uploads', express.static('uploads'));
+//app.use('/uploads', express.static('uploads'));
 
 // Database connection
 mongoose.connect(process.env.MONGODB_URI, {
